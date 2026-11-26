@@ -60,4 +60,8 @@ def admin_reset():
     return {"status": "ok"}
 
 if __name__ == "__main__":
-    server.run(debug=True)
+    server.run(
+        debug=False,
+        host="127.0.0.1",
+        threaded=False,
+    )
