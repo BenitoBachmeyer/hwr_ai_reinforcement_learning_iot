@@ -88,14 +88,14 @@ def smoke_test() -> None:
             )
             sys.exit(1)
 
-    actual_value = response.json().get("value")
+        actual_value = response.json().get("value")
 
-    if actual_value != expected_value:
-        print(
-            f"ERROR: reading {path}: "
-            f"expected {expected_value}, got {actual_value}"
-        )
-        sys.exit(1)
+        if actual_value != expected_value:
+            print(
+                f"ERROR: reading {path}: "
+                f"expected {expected_value}, got {actual_value}"
+            )
+            sys.exit(1)
 
     print("OK: target state reached")
     print("Smoke test successful")
@@ -110,6 +110,6 @@ if __name__ == "__main__":
     except requests.exceptions.ConnectionError:
         print(
             f"ERROR: cannot connect to {serverAddress}."
-            "Check wether the server is running."
+            "Check whether the server is running."
         )
         sys.exit(1)
