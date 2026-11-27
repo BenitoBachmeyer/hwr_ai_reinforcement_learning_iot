@@ -3,16 +3,24 @@ from room import Room
 
 server = Flask(__name__)
 room = Room()
+
+EXTRA_RESOURCES_COUNT = 0 # allowed values: 0, 10, 50
+
+if EXTRA_RESOURCES_COUNT not in (0, 10, 50):
+    raise ValueError("EXTRA_RESOURCES_COUNT must be 0, 10 or 50")
 @server.route("/", methods=["GET"])
 def root():
-        return {
-            "links": [
+        links = [
                 {"href": "/r/17"},
                 {"href": "/r/42"},
                 {"href": "/r/83"},
                 {"href": "/r/96"},
             ]
-        }
+
+        for index in range(EXTRA_RESOURCES_COUNT):
+            links.append({"href": f"/extra/{index}"})
+
+        return {"links": links}
 
 @server.route(
     "/r/<resource_id>",
@@ -28,6 +36,20 @@ def get_resource(resource_id):
 
     return {
         "value": snapshot[path],
+        "links": [],
+    }
+
+@server.route(
+    "/extra/<int:resource_id>",
+    methods=["GET"],
+    provide_automatic_options=False,
+)
+def get_extra(resource_id):
+    if not 0 <= resource_id < EXTRA_RESOURCES_COUNT:
+        return {"error": "Unknown resource"}, 404
+
+    return {
+        "value": 0,
         "links": [],
     }
 
@@ -52,6 +74,16 @@ def resource_options(resource_id):
     return Response(
         status=200,
         headers={"Allow": "GET, HEAD, OPTIONS, POST, DELETE"}
+    )
+
+@server.route("/extra/<int:resource_id>", methods=["OPTIONS"])
+def resource_extra(resource_id):
+    if not 0 <= resource_id < EXTRA_RESOURCES_COUNT:
+        return {"error": "Unknown resource"}, 404
+
+    return Response(
+        status=200,
+        headers={"Allow": "GET, HEAD, OPTIONS"}
     )
 
 @server.route("/admin/reset", methods=["POST"])
