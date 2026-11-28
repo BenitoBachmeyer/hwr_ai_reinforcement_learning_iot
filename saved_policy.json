@@ -1,0 +1,1581 @@
+{
+  "seed": 42,
+  "hyperparameters": {
+    "num_episodes": 20,
+    "max_steps": 30,
+    "alpha": 0.2,
+    "gamma": 0.95,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05
+  },
+  "request_counts": {
+    "discovery": 85,
+    "observation": 960,
+    "control": 220,
+    "reset": 20
+  },
+  "episode_results": [
+    {
+      "episode": 0,
+      "epsilon": 1.0,
+      "steps": 30,
+      "total_reward": -30.0,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode": 1,
+      "epsilon": 0.95,
+      "steps": 30,
+      "total_reward": -30.0,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode": 2,
+      "epsilon": 0.9,
+      "steps": 11,
+      "total_reward": 0.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 3,
+      "epsilon": 0.85,
+      "steps": 30,
+      "total_reward": -30.0,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode": 4,
+      "epsilon": 0.8,
+      "steps": 30,
+      "total_reward": -30.0,
+      "terminated": false,
+      "truncated": true
+    },
+    {
+      "episode": 5,
+      "epsilon": 0.75,
+      "steps": 10,
+      "total_reward": 1.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 6,
+      "epsilon": 0.7,
+      "steps": 16,
+      "total_reward": -5.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 7,
+      "epsilon": 0.65,
+      "steps": 4,
+      "total_reward": 7.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 8,
+      "epsilon": 0.6,
+      "steps": 6,
+      "total_reward": 5.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 9,
+      "epsilon": 0.55,
+      "steps": 5,
+      "total_reward": 6.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 10,
+      "epsilon": 0.5,
+      "steps": 8,
+      "total_reward": 3.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 11,
+      "epsilon": 0.45,
+      "steps": 11,
+      "total_reward": 0.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 12,
+      "epsilon": 0.4,
+      "steps": 3,
+      "total_reward": 8.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 13,
+      "epsilon": 0.35,
+      "steps": 3,
+      "total_reward": 8.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 14,
+      "epsilon": 0.3,
+      "steps": 3,
+      "total_reward": 8.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 15,
+      "epsilon": 0.25,
+      "steps": 4,
+      "total_reward": 7.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 16,
+      "epsilon": 0.2,
+      "steps": 5,
+      "total_reward": 6.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 17,
+      "epsilon": 0.15,
+      "steps": 5,
+      "total_reward": 6.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 18,
+      "epsilon": 0.1,
+      "steps": 3,
+      "total_reward": 8.0,
+      "terminated": true,
+      "truncated": false
+    },
+    {
+      "episode": 19,
+      "epsilon": 0.05,
+      "steps": 3,
+      "total_reward": 8.0,
+      "terminated": true,
+      "truncated": false
+    }
+  ],
+  "q_table": [
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/17"
+      },
+      "value": -0.3517571998381246
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/42"
+      },
+      "value": 0.1368296832
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/83"
+      },
+      "value": -0.2
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/96"
+      },
+      "value": -0.4743375999999999
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/17"
+      },
+      "value": -0.398
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/42"
+      },
+      "value": 7.198881920154992
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/83"
+      },
+      "value": 0.46397791885312
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/96"
+      },
+      "value": -0.67232
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/17"
+      },
+      "value": 4.352267202960776
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/17"
+      },
+      "value": -0.08366145592428953
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/42"
+      },
+      "value": -0.2
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/83"
+      },
+      "value": -0.36000000000000004
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/96"
+      },
+      "value": -0.1962
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/17"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/42"
+      },
+      "value": -0.488
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/83"
+      },
+      "value": -0.36000000000000004
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/96"
+      },
+      "value": -0.36000000000000004
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/17"
+      },
+      "value": -0.2
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/42"
+      },
+      "value": -0.2
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/83"
+      },
+      "value": -0.2
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/96"
+      },
+      "value": -0.2
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/17"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/42"
+      },
+      "value": -0.36000000000000004
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/83"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          1
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/96"
+      },
+      "value": -0.2
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/17"
+      },
+      "value": -0.4253136
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/42"
+      },
+      "value": -0.3562
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/83"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/96"
+      },
+      "value": 1.5854329942016003
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/17"
+      },
+      "value": 1.3587264000000001
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/42"
+      },
+      "value": 1.152288
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/83"
+      },
+      "value": 9.718525023289343
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/96"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/17"
+      },
+      "value": -0.67232
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/42"
+      },
+      "value": -0.29559840000000004
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/83"
+      },
+      "value": -0.23824800000000002
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/96"
+      },
+      "value": -0.700616
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/17"
+      },
+      "value": 1.9992383999999999
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/42"
+      },
+      "value": -0.43642400000000003
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/83"
+      },
+      "value": -0.468648
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/96"
+      },
+      "value": -0.45073440000000004
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/17"
+      },
+      "value": -1.234567728
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/42"
+      },
+      "value": -1.248819232
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/83"
+      },
+      "value": -1.5689686053631997
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/96"
+      },
+      "value": -1.207446064
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/42"
+      },
+      "value": -0.3448090479980788
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/83"
+      },
+      "value": -1.3200917209599998
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          0
+        ],
+        [
+          "/r/42",
+          0
+        ],
+        [
+          "/r/83",
+          0
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/96"
+      },
+      "value": -1.2257860522752
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          1
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/17"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          1
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/42"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          1
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/83"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          1
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "DELETE",
+        "path": "/r/96"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          1
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/17"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          1
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/42"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          1
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/83"
+      },
+      "value": 0.0
+    },
+    {
+      "state": [
+        [
+          "/r/17",
+          1
+        ],
+        [
+          "/r/42",
+          1
+        ],
+        [
+          "/r/83",
+          1
+        ],
+        [
+          "/r/96",
+          0
+        ]
+      ],
+      "action": {
+        "method": "POST",
+        "path": "/r/96"
+      },
+      "value": 0.0
+    }
+  ]
+}
