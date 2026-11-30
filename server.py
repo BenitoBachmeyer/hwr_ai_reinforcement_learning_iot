@@ -54,6 +54,19 @@ def get_extra(resource_id):
     }
 
 @server.route(
+    "/extra/<int:resource_id>",
+    methods=["POST", "DELETE"],
+    provide_automatic_options=False,
+)
+def change_extra_resource(resource_id):
+    print(f"change_extra_resource called with resource_id={resource_id} and method={request.method}")
+    if not 0 <= resource_id < EXTRA_RESOURCES_COUNT:
+            return {"error": "Unknown resource"}, 404
+    if request.method == "POST" or request.method == "DELETE":
+        return {"status": 200}, 200
+
+
+@server.route(
     "/r/<resource_id>",
     methods=["POST", "DELETE"],
     provide_automatic_options=False,

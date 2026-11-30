@@ -1,27 +1,28 @@
+import json
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
+import config as conf
 
 REQUIRED_COLUMNS = {
     "agent", "phase", "seed", "episode", "success", "steps"
 }
 
-def load_data(csv_path):
-    """Load episode data from a CSV file and validate its contents."""
-    data = pd.read_csv(csv_path)
 
+def validate_data(data: pd.DataFrame) -> pd.DataFrame:
+    """Validate episode DataFrame contents and types."""
     if not isinstance(data, pd.DataFrame):
-        raise TypeError("Expected CSV data to be a pandas DataFrame.")
+        raise TypeError("Expected data to be a pandas DataFrame.")
 
     missing = REQUIRED_COLUMNS - set(data.columns)
     if missing:
         raise ValueError(
-            f"Missing required CSV columns: {', '.join(sorted(missing))}"
+            f"Missing required columns: {', '.join(sorted(missing))}"
         )
 
     if data.empty:
-        raise ValueError("The CSV file does not contain any episodes.")
+        raise ValueError("The dataset does not contain any episodes.")
 
     if data[list(REQUIRED_COLUMNS)].isna().any().any():
         raise ValueError("Required columns contain missing values.")
@@ -76,8 +77,56 @@ def load_data(csv_path):
 
     return data.sort_values(keys).reset_index(drop=True)
 
+
+def load_json_data(json_paths: str | Path | list[str | Path]) -> pd.DataFrame:
+    """Load episode data from one or multiple saved_policy.json files."""
+    if isinstance(json_paths, (str, Path)):
+        paths = [Path(json_paths)]
+    else:
+        paths = [Path(p) for p in json_paths]
+
+    rows: list[dict] = []
+
+    for path in paths:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        default_seed = int(raw.get("seed", conf.seed))
+
+        train_episodes = raw.get("episode_results", [])
+        zero_indexed_train = any(ep.get("episode", 1) == 0 for ep in train_episodes)
+
+        for ep in train_episodes:
+            ep_num = int(ep["episode"]) + (1 if zero_indexed_train else 0)
+            success_val = ep["success"] if "success" in ep else ep["terminated"]
+            rows.append({
+                "agent": ep.get("agent", "q_learning"),
+                "phase": ep.get("phase", "train"),
+                "seed": int(ep.get("seed", default_seed)),
+                "episode": ep_num,
+                "success": int(bool(success_val)),
+                "steps": int(ep["steps"]),
+            })
+
+        eval_episodes = raw.get("eval_results", [])
+        zero_indexed_eval = any(ep.get("episode", 1) == 0 for ep in eval_episodes)
+
+        for ep in eval_episodes:
+            ep_num = int(ep["episode"]) + (1 if zero_indexed_eval else 0)
+            success_val = ep["success"] if "success" in ep else ep["terminated"]
+            rows.append({
+                "agent": ep.get("agent", "q_learning"),
+                "phase": "eval",
+                "seed": int(ep.get("seed", default_seed)),
+                "episode": ep_num,
+                "success": int(bool(success_val)),
+                "steps": int(ep["steps"]),
+            })
+
+    df = pd.DataFrame(rows)
+    return validate_data(df)
+
+
 def save_plot(fig, output_path):
-    """save the figure"""
+    """Save the figure."""
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -87,10 +136,11 @@ def save_plot(fig, output_path):
 
     print(f"saved figure to {output_path}")
 
-def plot_training_success(data, output_path, window=20, synthetic=False):
-    """plot success rate during training"""
+
+def plot_training_success(data, output_path, window=conf.num_episodes, synthetic=False):
+    """Plot success rate during training."""
     if window < 1:
-        raise ValueError("window must be large than 1")
+        raise ValueError("window must be at least 1")
 
     training = data[
         (data["agent"] == "q_learning")
@@ -118,9 +168,9 @@ def plot_training_success(data, output_path, window=20, synthetic=False):
         )
 
     prefix = "Synthetic data - " if synthetic else ""
-    ax.set_title(f"{prefix}Training Success rate")
-    ax.set_xlabel("Trainingepisode")
-    ax.set_ylabel(f"Success rate for the last up until {window} episodes (%)")
+    ax.set_title(f"{prefix}Training Success Rate")
+    ax.set_xlabel("Training Episode")
+    ax.set_ylabel(f"Success rate over last {window} episodes (%)")
     ax.set_ylim(-2, 102)
     ax.grid(alpha=0.3)
     ax.legend()
@@ -129,14 +179,14 @@ def plot_training_success(data, output_path, window=20, synthetic=False):
 
 
 def plot_episode_lengths(data, output_path, seed=None, optimal_steps=3, synthetic=False):
-    """plot successful and failing episodes"""
+    """Plot successful and failing episodes."""
     training = data[
         (data["agent"] == "q_learning")
         & (data["phase"] == "train")
-        ]
+    ]
 
     if training.empty:
-        raise ValueError("No q_learning_training_data present")
+        raise ValueError("No q_learning training data present")
 
     if seed is None:
         seed = training["seed"].min()
@@ -172,9 +222,9 @@ def plot_episode_lengths(data, output_path, seed=None, optimal_steps=3, syntheti
         label=f"BFS-Minimum: {optimal_steps} actions",
     )
 
-    prefix = "synthetic data – " if synthetic else ""
-    ax.set_title(f"{prefix}episodelengths, seed {seed}")
-    ax.set_xlabel("Trainingepisodes")
+    prefix = "Synthetic data - " if synthetic else ""
+    ax.set_title(f"{prefix}Episode Lengths (Seed {seed})")
+    ax.set_xlabel("Training Episode")
     ax.set_ylabel("Executed steering actions")
     ax.set_ylim(bottom=0)
     ax.grid(alpha=0.3)
@@ -182,12 +232,13 @@ def plot_episode_lengths(data, output_path, seed=None, optimal_steps=3, syntheti
 
     save_plot(fig, output_path)
 
+
 def plot_baseline_comparison(data, output_path, optimal_steps=3, synthetic=False):
-    """compare evaluation results of the agents"""
+    """Compare evaluation results of the agents."""
     evaluation = data[data["phase"] == "eval"]
 
     agents = ["random", "q_learning"]
-    labels = ["random agent", "q_learning"]
+    labels = ["Random Agent", "Q-Learning"]
 
     for agent in agents:
         if evaluation[evaluation["agent"] == agent].empty:
@@ -235,11 +286,11 @@ def plot_baseline_comparison(data, output_path, optimal_steps=3, synthetic=False
                 ha="center",
             )
 
-    success_ax.set_title("Successrate")
+    success_ax.set_title("Success Rate")
     success_ax.set_ylabel("Successful Episodes (%)")
     success_ax.set_ylim(0, 115)
 
-    steps_ax.set_title("Average number of actions on success")
+    steps_ax.set_title("Average Actions on Success")
     steps_ax.set_ylabel("Control actions")
     steps_ax.axhline(
         optimal_steps,
@@ -257,28 +308,32 @@ def plot_baseline_comparison(data, output_path, optimal_steps=3, synthetic=False
         ax.grid(axis="y", alpha=0.3)
         ax.set_axisbelow(True)
 
-    prefix = "synthetic data – " if synthetic else ""
-    fig.suptitle(f"{prefix}Comparison of the evaluation episodes")
+    prefix = "Synthetic data - " if synthetic else ""
+    fig.suptitle(f"{prefix}Comparison of the Evaluation Episodes")
 
     save_plot(fig, output_path)
 
 
 if __name__ == "__main__":
-    data = load_data("data/synthetic_episodes.csv")
+    data = load_json_data("saved_policy.json")
     output_directory = Path("results/plots")
 
     plot_training_success(
         data,
         output_directory / "training_success.png",
-        synthetic=True,
+        synthetic=False,
     )
     plot_episode_lengths(
         data,
         output_directory / "episode_lengths.png",
-        synthetic=True,
+        synthetic=False,
     )
-    plot_baseline_comparison(
-        data,
-        output_directory / "baseline_comparison.png",
-        synthetic=True,
-    )
+
+    if not data[data["phase"] == "eval"].empty:
+        plot_baseline_comparison(
+            data,
+            output_directory / "baseline_comparison.png",
+            synthetic=False,
+        )
+    else:
+        print("Hinweis: Keine 'eval'-Daten in saved_policy.json vorhanden – baseline_comparison.png wurde übersprungen.")
