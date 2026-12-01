@@ -5,27 +5,23 @@ from client import RestClient
 from observer import Observer
 from policies import QLearningPolicy
 from runner import Runner
+import config as conf
 
-GOAL_STATE = (
-    ("/r/17", 1),
-    ("/r/42", 1),
-    ("/r/83", 1),
-    ("/r/96", 0),
-)
+GOAL_STATE = conf.GOAL_STATE
 
 def main():
     train()
 
 def train(
-    base_url: str = "http://127.0.0.1:5000",
-    num_episodes: int = 20,
-    max_steps: int = 30,
-    alpha: float = 0.2,
-    gamma: float = 0.95,
-    epsilon_start: float = 1.0,
-    epsilon_end: float = 0.05,
-    seed: int = 42,
-    output_path: str | Path = "saved_policy.json",
+    base_url: str = conf.base_url,
+    num_episodes: int = conf.num_episodes,
+    max_steps: int = conf.max_steps,
+    alpha: float = conf.alpha,
+    gamma: float = conf.gamma,
+    epsilon_start: float = conf.epsilon_start,
+    epsilon_end: float = conf.epsilon_end,
+    seed: int = conf.seed,
+    output_path: str | Path = conf.output_path,
 ) -> Path:
     client = RestClient(base_url=base_url)
     observer = Observer(target=GOAL_STATE)
